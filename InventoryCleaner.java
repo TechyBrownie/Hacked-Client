@@ -228,11 +228,15 @@ std::vector<int> InventoryCleaner::findUselessItems() {
 
 bool InventoryCleaner::stackIsUseful(C_ItemStack* itemStack) {
 	if (itemStack->item == nullptr) return true;
-	if (keepArmor && (*itemStack->item)->isArmor()) return true;      // Armor
-	if (keepTools && (*itemStack->item)->isTool()) return true;       // Tools
-	if (keepFood && (*itemStack->item)->isFood()) return true;        // Food
-	if (keepBlocks && (*itemStack->item)->isBlock()) return true;     // Block
-	if (keepTools && (*itemStack->item)->itemId == 368) return true;  // Ender Pearl
+	if (keepArmor && (*itemStack->item)->isArmor()) return true;       // Armor
+	if (keepTools && (*itemStack->item)->isTool()) return true;        // Tools
+	if (keepFood && (*itemStack->item)->isFood()) return true;         // Food
+	if (keepBlocks && (*itemStack->item)->isBlock()) return true;      // Block
+	if (keepTools && (*itemStack->item)->itemId == 368) return true;   // Ender Pearl
+	if (keepTools && (*itemStack->item)->itemId == 357) return true;   // Wind Charge
+	if (keepTools && (*itemStack->item)_>itemId == 387) return true;   // Golden Apple
+	if (keepTools && (*itemStack->item)->isEnchantBook()) return true; // Book of Mending
+	if (keepTools && (*itemStack->item)->isOre()) return true;         // Ores, Ingots 
 	return false;
 }
 
